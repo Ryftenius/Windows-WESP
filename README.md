@@ -1,9 +1,26 @@
-# WESP Observer
+<p align="center">
+  <a href="https://ryftenius.com">
+    <img src="docs/images/ryftenius-logo.png" alt="Ryftenius" width="88">
+  </a>
+</p>
 
-**Mission**\
-Monitor 19 Windows event types from user mode with C++20. Select a callback, set limits, collect records.
+<h1 align="center">WESP Observer</h1>
 
-![Traditional drivers forward kernel events over custom IPC. WESP delivers matching events through espclient.dll and an I/O completion port.](docs/images/WINDOWS_WESP_INIT.png)
+<p align="center">
+  Monitor 19 Windows event types from user mode with C++20 and the Windows endpoint security platform.
+</p>
+
+<p align="center">
+  <a href="#first-callback">First callback</a> ·
+  <a href="#callback-map">Callback map</a> ·
+  <a href="#driver-migration">Driver migration</a> ·
+  <a href="#build">Build</a> ·
+  <a href="#execution">Execution</a>
+</p>
+
+<p align="center">
+  <img src="docs/images/WINDOWS_WESP_INIT.png" width="100%" alt="Traditional drivers forward kernel events over custom IPC. WESP delivers matching events through espclient.dll and an I/O completion port.">
+</p>
 
 ## Situation
 
@@ -12,9 +29,6 @@ On July 19, 2024, a faulty [CrowdStrike Falcon content update](https://www.crowd
 [Microsoft's objective](https://blogs.windows.com/windowsexperience/2026/11/17/microsoft-ignite-2026-building-windows-for-the-next-era-of-work/) is to move supported security functions out of vendor drivers and into user mode (Ring 3). This limits the impact of a vendor process crash. Windows retains the shared driver, `wesp.sys`, in Ring 0 to evaluate rules. This observer receives notifications through `espclient.dll` and an I/O completion port (IOCP).
 
 The [rollout announcement](https://techcommunity.microsoft.com/blog/windows-itpro-blog/whats-next-windows-endpoint-security-platform-and-driver-quality/4572663) sets no deadline for retiring vendor callbacks.
-
-**Scope**\
-Observation only. A handler cannot block an operation, change access rights or confirm success.
 
 ## First callback
 
