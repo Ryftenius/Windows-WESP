@@ -77,7 +77,7 @@ class Session
         std::clog << description << " staged\n";
     }
 
-    void subscribe(const Callbacks &callbacks)
+    void subscribe(const Callbacks &callbacks, bool requireAllEvents)
     {
         // Descriptors point into their own Subscription. No reallocation is allowed.
         rules.reserve(maxRules);
@@ -92,6 +92,8 @@ class Session
             std::clog << std::format("{} capabilities=0x{:08X}\n", spec.name, mask);
             if (!(mask & abi::monitor))
             {
+                if (requireAllEvents)
+                    throw std::runtime_error(std::format("{} lacks monitor capability", spec.name));
                 std::clog << "  skipped (monitor unavailable)\n";
                 continue;
             }
@@ -218,7 +220,7 @@ class Session
         slot = api.allocate();
         if (!slot)
             throw std::bad_alloc{};
-        subscribe(callbacks);
+        subscribe(callbacks, limits.requireAllEvents);
 
         const auto end = steady_clock::now() + limits.duration;
         UINT32 received = 0;

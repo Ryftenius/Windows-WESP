@@ -12,6 +12,7 @@
 
 <p align="center">
   <a href="#first-callback">First callback</a> ·
+  <a href="examples/README.md">EDR examples</a> ·
   <a href="#callback-map">Callback map</a> ·
   <a href="#driver-migration">Driver migration</a> ·
   <a href="#build">Build</a> ·
@@ -53,6 +54,17 @@ void firstWatch(const GUID& client)
 - Add handlers before `run`. Use `(const Context&, const Record&)` when you need the event ID and execution context. See the [five-event example](examples/starter.cpp).
 - Keep handlers short. Copy records you retain. Slow handlers can overflow the 1 MiB queue.
 - To embed the observer, add `include` to your include path. Compile the `src` implementation files except `main.cpp`. Link `ole32.lib`.
+
+## EDR examples
+
+Build `WespExamples` from the solution. Pick one [detection example](examples/README.md) and collect JSON Lines for triage.
+
+| Policy | Evidence |
+| --- | --- |
+| [autoruns](examples/autoruns.cpp) | Run or RunOnce value set and delete requests |
+| [sensor-access](examples/sensor_access.cpp) | Process handle requests for termination or suspension rights against the observer |
+| [protected-file](examples/file_activity.cpp) | Write requests against one exact NT path |
+| [images](examples/file_activity.cpp) | Process creation and image loads under a directory, with prior same-path write context |
 
 ## Callback map
 

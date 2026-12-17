@@ -107,6 +107,8 @@ struct Limits
 {
     std::chrono::seconds duration{10};
     UINT32 notifications = 100;
+    // Fail before EspUpdateRules if any selected type lacks monitor capability.
+    bool requireAllEvents = false;
 };
 
 std::string_view label(Event event) noexcept;

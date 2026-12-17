@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <OutDir>$(MSBuildThisFileDirectory)out\$(Platform)\$(Configuration)\</OutDir>
+    <IntDir>$(MSBuildThisFileDirectory)build\$(Platform)\$(Configuration)\$(ProjectName)\</IntDir>
+    <NuGetRoot Condition="'$(NuGetRoot)' == ''">$(UserProfile)\.nuget\packages</NuGetRoot>
+    <KitVersion>10.0.28000.3231</KitVersion>
+    <KitInc>$(NuGetRoot)\microsoft.windows.sdk.cpp\$(KitVersion)\c\Include\10.0.28000.0</KitInc>
+    <KitLib>$(NuGetRoot)\microsoft.windows.sdk.cpp.x64\$(KitVersion)\c</KitLib>
+  </PropertyGroup>
+  <PropertyGroup Condition="Exists('$(KitInc)\um\Windows.h') and Exists('$(KitLib)\um\x64\kernel32.lib')">
+    <IncludePath>$(KitInc)\ucrt;$(KitInc)\shared;$(KitInc)\um;$(KitInc)\winrt;$(IncludePath)</IncludePath>
+    <LibraryPath>$(KitLib)\um\x64;$(KitLib)\ucrt\x64;$(LibraryPath)</LibraryPath>
+  </PropertyGroup>
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+      <WarningLevel>Level4</WarningLevel>
+      <TreatWarningAsError>true</TreatWarningAsError>
+      <ConformanceMode>true</ConformanceMode>
+      <ExceptionHandling>Sync</ExceptionHandling>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <PreprocessorDefinitions>WIN32_LEAN_AND_MEAN;NOMINMAX;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(WespIncludeDir);$(MSBuildThisFileDirectory)include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalOptions>/utf-8 /guard:cf %(AdditionalOptions)</AdditionalOptions>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+      <Optimization Condition="'$(Configuration)'=='Debug'">Disabled</Optimization>
+      <Optimization Condition="'$(Configuration)'=='Release'">MaxSpeed</Optimization>
+      <IntrinsicFunctions Condition="'$(Configuration)'=='Release'">true</IntrinsicFunctions>
+      <FunctionLevelLinking Condition="'$(Configuration)'=='Release'">true</FunctionLevelLinking>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <AdditionalDependencies>ole32.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <EnableCOMDATFolding Condition="'$(Configuration)'=='Release'">true</EnableCOMDATFolding>
+      <OptimizeReferences Condition="'$(Configuration)'=='Release'">true</OptimizeReferences>
+      <AdditionalOptions>/guard:cf /CETCOMPAT %(AdditionalOptions)</AdditionalOptions>
+    </Link>
+  </ItemDefinitionGroup>
+  <Target Name="CheckWespHeaders" BeforeTargets="ClCompile" Condition="'$(WespIncludeDir)' != ''">
+    <Error Condition="!Exists('$(WespIncludeDir)\esptypes.h')" Text="WespIncludeDir must contain esptypes.h for the requested layout comparison." />
+  </Target>
+</Project>
