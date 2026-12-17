@@ -1,0 +1,6 @@
+BasedOnStyle: Microsoft
+ColumnLimit: 110
+IndentWidth: 4
+NamespaceIndentation: None
+AllowShortFunctionsOnASingleLine: Empty
+SortIncludes: CaseSensitive

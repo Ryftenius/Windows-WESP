@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{9ED4D590-C239-48CE-B461-F261C5AFFBA3}</ProjectGuid>
+    <Keyword>Win32Proj</Keyword>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <PlatformToolset Condition="'$(VisualStudioVersion)' == '17.0'">v143</PlatformToolset>
+    <PlatformToolset Condition="'$(VisualStudioVersion)' != '17.0'">v145</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+    <UseDebugLibraries Condition="'$(Configuration)' == 'Debug'">true</UseDebugLibraries>
+    <UseDebugLibraries Condition="'$(Configuration)' == 'Release'">false</UseDebugLibraries>
+    <WholeProgramOptimization Condition="'$(Configuration)' == 'Release'">true</WholeProgramOptimization>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <PropertyGroup>
+    <OutDir>$(ProjectDir)out\$(Platform)\$(Configuration)\</OutDir>
+    <IntDir>$(ProjectDir)build\$(Platform)\$(Configuration)\</IntDir>
+    <NuGetRoot Condition="'$(NuGetRoot)' == ''">$(UserProfile)\.nuget\packages</NuGetRoot>
+    <KitVersion>10.0.28000.3231</KitVersion>
+    <KitInc>$(NuGetRoot)\microsoft.windows.sdk.cpp\$(KitVersion)\c\Include\10.0.28000.0</KitInc>
+    <KitLib>$(NuGetRoot)\microsoft.windows.sdk.cpp.x64\$(KitVersion)\c</KitLib>
+  </PropertyGroup>
+  <PropertyGroup Condition="Exists('$(KitInc)\um\Windows.h') and Exists('$(KitLib)\um\x64\kernel32.lib')">
+    <IncludePath>$(KitInc)\ucrt;$(KitInc)\shared;$(KitInc)\um;$(KitInc)\winrt;$(IncludePath)</IncludePath>
+    <LibraryPath>$(KitLib)\um\x64;$(KitLib)\ucrt\x64;$(LibraryPath)</LibraryPath>
+  </PropertyGroup>
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+      <WarningLevel>Level4</WarningLevel>
+      <TreatWarningAsError>true</TreatWarningAsError>
+      <ConformanceMode>true</ConformanceMode>
+      <ExceptionHandling>Sync</ExceptionHandling>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <PreprocessorDefinitions>WIN32_LEAN_AND_MEAN;NOMINMAX;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(WespIncludeDir);$(ProjectDir)include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalOptions>/utf-8 /guard:cf %(AdditionalOptions)</AdditionalOptions>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+      <Optimization Condition="'$(Configuration)'=='Debug'">Disabled</Optimization>
+      <Optimization Condition="'$(Configuration)'=='Release'">MaxSpeed</Optimization>
+      <IntrinsicFunctions Condition="'$(Configuration)'=='Release'">true</IntrinsicFunctions>
+      <FunctionLevelLinking Condition="'$(Configuration)'=='Release'">true</FunctionLevelLinking>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <AdditionalDependencies>ole32.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <EnableCOMDATFolding Condition="'$(Configuration)'=='Release'">true</EnableCOMDATFolding>
+      <OptimizeReferences Condition="'$(Configuration)'=='Release'">true</OptimizeReferences>
+      <AdditionalOptions>/guard:cf /CETCOMPAT %(AdditionalOptions)</AdditionalOptions>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClInclude Include="include\observer.hpp" />
+    <ClInclude Include="include\watch.hpp" />
+    <ClInclude Include="src\abi.hpp" />
+    <ClInclude Include="src\config.hpp" />
+    <ClInclude Include="src\events.hpp" />
+    <ClInclude Include="src\platform.hpp" />
+    <ClCompile Include="src\layout.cpp" />
+    <ClCompile Include="src\events.cpp" />
+    <ClCompile Include="src\session.cpp" />
+    <ClCompile Include="src\main.cpp" />
+    <None Include="README.md" />
+    <None Include="examples\starter.cpp" />
+  </ItemGroup>
+  <Target Name="CheckWespHeaders" BeforeTargets="ClCompile" Condition="'$(WespIncludeDir)' != ''">
+    <Error Condition="!Exists('$(WespIncludeDir)\esptypes.h')" Text="WespIncludeDir must contain esptypes.h for the requested layout comparison." />
+  </Target>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+</Project>
